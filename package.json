@@ -2,7 +2,7 @@
     "name": "debug-demo",
     "version": "1.0.0",
     "main": "index.js",
-   "scripts": {
+    "scripts": {
         "start": "ts-node src/server.ts",
         "build": "tsc",
         "test": "jest",
@@ -14,7 +14,8 @@
     "license": "ISC",
     "description": "",
     "dependencies": {
-        "express": "^5.2.1"
+        "express": "^5.2.1",
+        "firebase-admin": "^13.6.1"
     },
     "devDependencies": {
         "@types/express": "^5.0.6",
