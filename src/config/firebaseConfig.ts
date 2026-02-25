@@ -1,14 +1,16 @@
-// Creates a document, returns the created data with ID
-createDocument<T>(collectionName: string, data: T): Promise<T & { id: string }>
+import { initializeApp, cert, ServiceAccount } from "firebase-admin/app";
+import { getFirestore, Firestore } from "firebase-admin/firestore";
 
-// Gets all documents in a collection
-getAllDocuments<T>(collectionName: string): Promise<T[]>
+import * as serviceAccount from "./serviceKey.json";
 
-// Gets a document by ID, returns null if not found
-getDocumentById<T>(collectionName: string, id: string): Promise<T | null>
+// Initialize the Firebase app with the service account credentials
+// This step is necessary before you can use any Firebase services
+initializeApp({
+    credential: cert(serviceAccount as ServiceAccount),
+});
 
-// Updates a document, returns updated data
-updateDocument<T>(collectionName: string, id: string, data: Partial<T>): Promise<T>
+// Get a reference to the Firestore service
+// This creates a Firestore instance that you can use to interact with your database
+const db: Firestore = getFirestore();
 
-// Deletes a document
-deleteDocument(collectionName: string, id: string): Promise<void>
+export { db };
